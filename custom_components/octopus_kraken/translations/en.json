@@ -1,0 +1,31 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Octopus Kraken",
+        "description": "Enter your Octopus account number and API key (from your Octopus online account, under Developer settings).",
+        "data": {
+          "account_number": "Account number (e.g. A-1234ABCD)",
+          "api_key": "API key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "The API key for account {account} was rejected. Enter a new one.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Octopus rejected that API key",
+      "account_not_found": "Octopus could not find that account number",
+      "no_meter": "No active import electricity agreement was found on this account",
+      "cannot_connect": "Could not reach the Octopus API"
+    },
+    "abort": {
+      "already_configured": "This account is already set up",
+      "reauth_successful": "Re-authentication successful"
+    }
+  }
+}

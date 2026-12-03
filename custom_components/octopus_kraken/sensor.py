@@ -41,11 +41,13 @@ async def async_setup_entry(
     async_add_entities(
         [
             # Rates
+            RatesDaySensor(rt.rates, entry, "rates_day_before_yesterday", "Rates day before yesterday", -2),
             RatesDaySensor(rt.rates, entry, "rates_yesterday", "Rates yesterday", -1),
             RatesDaySensor(rt.rates, entry, "rates_today", "Rates today", 0),
             RatesDaySensor(rt.rates, entry, "rates_tomorrow", "Rates tomorrow", 1),
             CurrentRateSensor(rt.rates, entry),
             # Consumption
+            ConsumptionSensor(rt.consumption, entry, "consumption_day_before_yesterday", "Consumption day before yesterday", -2),
             ConsumptionSensor(rt.consumption, entry, "consumption_yesterday", "Consumption yesterday", -1),
             ConsumptionSensor(rt.consumption, entry, "consumption_today", "Consumption today", 0),
             # Power Up / Power Down windows

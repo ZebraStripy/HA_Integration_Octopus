@@ -178,7 +178,7 @@ class RatesCoordinator(OctopusCoordinator[RatesData]):
 
         try:
             meter = await self.api.async_get_meter_info()
-            start = day_bounds(today - timedelta(days=1))[0]
+            start = day_bounds(today - timedelta(days=2))[0]
             end = day_bounds(today + timedelta(days=1))[1]
             results = await self.api.async_get_rates(meter, start, end)
         except OctopusApiError as err:
@@ -214,7 +214,7 @@ class ConsumptionCoordinator(OctopusCoordinator[ConsumptionData]):
         today = now.date()
         try:
             meter = await self.api.async_get_meter_info()
-            start = day_bounds(today - timedelta(days=1))[0]
+            start = day_bounds(today - timedelta(days=2))[0]
             end = day_bounds(today)[1]
             results = await self.api.async_get_consumption(meter, start, end)
         except OctopusApiError as err:

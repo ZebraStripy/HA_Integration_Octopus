@@ -16,7 +16,7 @@ API calls.
 from __future__ import annotations
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Any, Generic, TypeVar
 
@@ -68,6 +68,7 @@ class RatesData:
     fetched_at: datetime
     for_date: date  # the local "today" this data was fetched for
     tariff_code: str
+    standing_charges: list[RatePeriod] = field(default_factory=list)  # p/day
 
 
 @dataclass
@@ -186,7 +187,14 @@ class RatesCoordinator(OctopusCoordinator[RatesData]):
                 _LOGGER.warning("Rates refresh failed, keeping cached rates: %s", err)
                 return current
             raise
-        return RatesData(parse_rates(results), now, today, meter.tariff_code)
+        try:
+            standing = parse_rates(
+                await self.api.async_get_standing_charges(meter, start, end)
+            )
+        except OctopusApiError as err:
+            _LOGGER.warning("Standing charge refresh failed: %s", err)
+            standing = current.standing_charges if current is not None else []
+        return RatesData(parse_rates(results), now, today, meter.tariff_code, standing)
 
     def _next_boundary(self, now: datetime) -> datetime | None:
         edges = [_next_local_midnight()]

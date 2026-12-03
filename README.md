@@ -11,7 +11,7 @@ Standalone integration (domain `octopus_kraken`) - independent of BottleCapDave 
 ## Entities (device "Octopus Kraken")
 | Entity | State | Notes |
 |---|---|---|
-| sensor.octopus_kraken_rates_yesterday / _today / _tomorrow | time-weighted average p/kWh inc VAT | attributes: min, max, avg ex VAT, `rates` list (start, end, inc/ex VAT) |
+| sensor.octopus_kraken_rates_yesterday / _today / _tomorrow | time-weighted average p/kWh inc VAT | attributes: min, max, avg ex VAT, `rates` list (start, end, inc/ex VAT); yesterday/today/day-before-yesterday also `standing_charge_inc_vat` / `standing_charge_exc_vat` (p/day) |
 | sensor.octopus_kraken_rate_current | p/kWh now | extra: next_change, next_rate_inc_vat |
 | sensor.octopus_kraken_consumption_yesterday / _today | kWh | attribute `intervals` (half-hourly) |
 | sensor.octopus_kraken_power_up_window / power_down_window | start of current-or-next window | attributes: end, joined, upcoming list, next_joined_* |

@@ -200,6 +200,18 @@ class OctopusApi:
             {"period_from": _iso_utc(start), "period_to": _iso_utc(end), "page_size": 500},
         )
 
+    async def async_get_standing_charges(
+        self, meter: MeterInfo, start: datetime, end: datetime
+    ) -> list[dict]:
+        path = (
+            f"/products/{meter.product_code}/electricity-tariffs/"
+            f"{meter.tariff_code}/standing-charges/"
+        )
+        return await self._rest_get_all(
+            path,
+            {"period_from": _iso_utc(start), "period_to": _iso_utc(end), "page_size": 500},
+        )
+
     async def async_get_consumption(
         self, meter: MeterInfo, start: datetime, end: datetime
     ) -> list[dict]:

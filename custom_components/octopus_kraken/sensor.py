@@ -116,7 +116,18 @@ class RatesDaySensor(OctopusEntity, SensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         periods = self._periods()
         summary = summarise_rates(periods) or {}
+        standing: dict[str, Any] = {}
+        if self._offset <= 0:  # today and earlier only
+            start, end = day_bounds(dt_util.now().date() + timedelta(days=self._offset))
+            charge = summarise_rates(
+                clip_periods(self.coordinator.data.standing_charges, start, end)
+            )
+            standing = {
+                "standing_charge_inc_vat": charge["average_inc_vat"] if charge else None,
+                "standing_charge_exc_vat": charge["average_exc_vat"] if charge else None,
+            }
         return {
+            **standing,
             "date": (dt_util.now().date() + timedelta(days=self._offset)).isoformat(),
             "min_inc_vat": summary.get("min_inc_vat"),
             "max_inc_vat": summary.get("max_inc_vat"),
